@@ -1,0 +1,55 @@
+# QA-only Render Blueprint. Set an owner-approved Render region for all three resources
+# before the first deploy. This blueprint intentionally keeps scheduling in Safe Mode.
+databases:
+  - name: meridian-scheduling-db-qa
+    databaseName: meridian_scheduling_qa
+    user: meridian_scheduling_qa
+    plan: basic-256mb
+
+services:
+  - type: web
+    name: meridian-scheduling-api-qa
+    runtime: node
+    plan: starter
+    rootDir: meridian-scheduling-service
+    buildCommand: npm ci
+    startCommand: npm start
+    autoDeployTrigger: off
+    healthCheckPath: /healthz
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: meridian-scheduling-db-qa
+          property: connectionString
+      - key: SCHEDULING_API_TOKEN
+        sync: false
+      - key: SAFE_SCHEDULING_MODE
+        value: "true"
+      - key: CALENDAR_ADAPTER_ENABLED
+        value: "false"
+      - key: CALENDAR_IMPORT_COMPLETE
+        value: "false"
+      - key: SERVICE_MODE
+        value: qa
+
+  - type: worker
+    name: meridian-scheduling-recovery-qa
+    runtime: node
+    plan: starter
+    rootDir: meridian-scheduling-service
+    buildCommand: npm ci
+    startCommand: npm run worker
+    autoDeployTrigger: off
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: meridian-scheduling-db-qa
+          property: connectionString
+      - key: SAFE_SCHEDULING_MODE
+        value: "true"
+      - key: CALENDAR_ADAPTER_ENABLED
+        value: "false"
+      - key: CALENDAR_IMPORT_COMPLETE
+        value: "false"
+      - key: SERVICE_MODE
+        value: qa
