@@ -1,16 +1,20 @@
-# QA-only Render Blueprint. Set an owner-approved Render region for all three resources
-# before the first deploy. This blueprint intentionally keeps scheduling in Safe Mode.
+# Free-tier, QA-only Render Blueprint. The owner-approved region for both resources is Oregon.
+# Free Postgres expires after 30 days and has no backups; never use
+# production or patient data. The recovery-worker code is retained but not deployed because
+# Render does not offer a free background-worker instance type.
 databases:
   - name: meridian-scheduling-db-qa
     databaseName: meridian_scheduling_qa
     user: meridian_scheduling_qa
-    plan: basic-256mb
+    plan: free
+    region: oregon
 
 services:
   - type: web
     name: meridian-scheduling-api-qa
     runtime: node
-    plan: starter
+    plan: free
+    region: oregon
     rootDir: meridian-scheduling-service
     buildCommand: npm ci
     startCommand: npm start
@@ -23,28 +27,6 @@ services:
           property: connectionString
       - key: SCHEDULING_API_TOKEN
         sync: false
-      - key: SAFE_SCHEDULING_MODE
-        value: "true"
-      - key: CALENDAR_ADAPTER_ENABLED
-        value: "false"
-      - key: CALENDAR_IMPORT_COMPLETE
-        value: "false"
-      - key: SERVICE_MODE
-        value: qa
-
-  - type: worker
-    name: meridian-scheduling-recovery-qa
-    runtime: node
-    plan: starter
-    rootDir: meridian-scheduling-service
-    buildCommand: npm ci
-    startCommand: npm run worker
-    autoDeployTrigger: off
-    envVars:
-      - key: DATABASE_URL
-        fromDatabase:
-          name: meridian-scheduling-db-qa
-          property: connectionString
       - key: SAFE_SCHEDULING_MODE
         value: "true"
       - key: CALENDAR_ADAPTER_ENABLED
