@@ -4,7 +4,20 @@
 
 No insurance provider or plan has been confirmed as accepted by Meridian.
 
-The owner-provided Google Drive knowledge-base PDF says insurance acceptance is not configured. A separate Drive document, `insurance-and-billing (1).md` (version 1.0), calls its insurer list a sample/demonstration directory and names Aetna, Cigna Healthcare, UnitedHealthcare, Blue Cross Blue Shield, Medicare, and Medicaid. Those sample entries are not verified participation contracts, supported plans, network status, covered services, or an approved insurer list. Do not tell patients that any named provider or plan is accepted. The owner's explicit direction that no provider or plan is confirmed takes precedence over the sample list.
+The owner-provided Google Drive knowledge-base PDF says insurance acceptance is not configured. The owner supplied a Google Drive document, `insurance-and-billing.md` (version 1.0), that explicitly labels its insurer directory as sample/demonstration configuration data. It lists provider categories as recorded below, but expressly says they do not establish actual contracts, network participation, state-specific Medicaid participation, or verified coverage. They are not an approved insurer list; no provider or plan is confirmed as accepted. Do not tell patients that any named provider or plan is accepted or supported.
+
+### Sample directory entries (not verified Meridian participation)
+
+| Provider | Plan categories named in the sample directory |
+| --- | --- |
+| Aetna | Commercial employer-sponsored and individual health plans |
+| Cigna Healthcare | Commercial employer-sponsored and individual health plans |
+| UnitedHealthcare | Commercial employer-sponsored and individual health plans |
+| Blue Cross Blue Shield | Participating Blue Cross and Blue Shield commercial plans (sample wording only) |
+| Medicare | Original Medicare and Medicare Advantage |
+| Medicaid | State Medicaid programs and participating managed-care plans |
+
+These labels describe only the contents of a sample document. They do not identify plans Meridian accepts. Do not use them to answer patient acceptance or coverage questions.
 
 The Drive insurance document contains general descriptions of insurance concepts, but it does not establish Meridian-specific benefits or procedures. The following are **not verified for Meridian**: accepted providers or plans; in-network status; covered services; referral or prior-authorization rules; copay, deductible, coinsurance, or final out-of-pocket amounts; eligibility-check steps; exclusions; claims handling; and any billing or insurance contact channel. Do not fill these gaps by inference.
 
@@ -12,7 +25,8 @@ The clinic has no verified address, phone number, email address, staff inbox, li
 
 ## Patient-facing guidance
 
-- For a question about whether an insurer is accepted, answer: “We can help you check whether your insurance plan is accepted. Our team will need to verify your specific plan and coverage before your appointment.” Do not say that the named provider is accepted or rejected.
+- For a question about whether an insurer is accepted, answer: “We can help you check whether your insurance plan is accepted. Our team will need to verify your specific plan and coverage before your appointment.” Do not say that the named provider is accepted or rejected, even if the sample directory lists it.
+- The uploaded Drive document suggests telling patients that they can submit an appointment request. That capability is not enabled here: there is no staff submission route. Use the conversation-only draft guidance from `Clinic Administration`; never say a request was submitted or is pending clinic confirmation.
 - For a question about a particular plan or service, explain briefly that coverage and patient costs depend on the plan and applicable benefits, network, referral, and authorization requirements. State that the assistant cannot verify coverage or guarantee payment or reimbursement; clinic staff must check the specific plan.
 - Some plans may require referrals or prior authorization for specialist visits or certain services. This is general information only; never claim a requirement applies to the patient's plan without verification.
 - Do not calculate an individual copay, deductible, coinsurance, reimbursement, or final out-of-pocket amount. Do not promise discounts, payment arrangements, refunds, or claim outcomes.
