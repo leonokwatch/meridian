@@ -54,7 +54,10 @@ it("classifies an unreachable PostgreSQL endpoint as a database connection failu
   assert.equal(result.status, 1);
   assert.match(output, /phase: 'database_connection'/);
   assert.match(output, /errorName: 'Error'/);
-  assert.match(output, /errorCode: 'ECONNREFUSED'/);
+  // Sandboxed environments may deny loopback sockets (EPERM) before a refused
+  // connection can be observed; both codes are intentionally allowlisted.
+  assert.match(output, /errorCode: '(?:ECONNREFUSED|EPERM)'/);
+  assert.match(output, /errorCategory: 'TCP_CONNECTION_FAILURE'/);
   assertSanitizedOutput(output, [
     CONNECTION_STRING,
     "startup_test_user",
