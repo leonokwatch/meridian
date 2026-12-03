@@ -62,12 +62,14 @@ function safeErrorCode(error) {
 async function main() {
   let pool;
   let server;
-  let phase = "api_server_initialization";
+  let phase = "qa_configuration_validation";
   try {
     assertSafeQAMode();
 
-    phase = "database_connection";
+    phase = "database_pool_initialization";
     pool = createPool();
+
+    phase = "database_connection";
     await pool.query("SELECT 1");
 
     phase = "api_server_initialization";
