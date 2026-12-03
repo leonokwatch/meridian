@@ -7,6 +7,7 @@ export function createPool(env = process.env) {
   const connectionString = assertDatabaseUrl(env);
   return new Pool({
     connectionString,
+    ssl: { rejectUnauthorized: true },
     max: 5,
     idleTimeoutMillis: 30_000,
     connectionTimeoutMillis: 5_000,
