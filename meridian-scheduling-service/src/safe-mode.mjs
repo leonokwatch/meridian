@@ -7,6 +7,8 @@ const REQUIRED_QA_SETTINGS = Object.freeze({
   CALENDAR_IMPORT_COMPLETE: "false",
 });
 
+const DATABASE_CONNECTION_MODES = new Set(["external_verified", "render_private"]);
+
 export function assertSafeQAMode(env = process.env) {
   for (const [name, requiredValue] of Object.entries(REQUIRED_QA_SETTINGS)) {
     if (env[name] !== requiredValue) {
@@ -20,6 +22,14 @@ export function assertDatabaseUrl(env = process.env) {
     throw new Error("DATABASE_CONFIGURATION_REQUIRED");
   }
   return env.DATABASE_URL;
+}
+
+export function assertDatabaseConnectionMode(env = process.env) {
+  const mode = env.DATABASE_CONNECTION_MODE ?? "external_verified";
+  if (!DATABASE_CONNECTION_MODES.has(mode)) {
+    throw new Error("DATABASE_CONNECTION_MODE_REQUIRED");
+  }
+  return mode;
 }
 
 export function assertApiToken(env = process.env) {

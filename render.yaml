@@ -25,6 +25,8 @@ services:
         fromDatabase:
           name: meridian-scheduling-db-qa
           property: connectionString
+      - key: DATABASE_CONNECTION_MODE
+        value: render_private
       - key: SCHEDULING_API_TOKEN
         sync: false
       - key: SAFE_SCHEDULING_MODE

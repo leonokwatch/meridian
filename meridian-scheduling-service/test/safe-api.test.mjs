@@ -112,7 +112,7 @@ describe("QA safe deployment gates", () => {
 
 
 describe("Render PostgreSQL TLS configuration", () => {
-  it("enables TLS and keeps certificate verification enabled", async () => {
+  it("enables TLS and keeps certificate verification enabled for external connections", async () => {
     const pool = createPool({
       DATABASE_URL: "postgresql://qa-test:qa-test@localhost:5432/qa-test?sslmode=require",
     });
@@ -121,5 +121,24 @@ describe("Render PostgreSQL TLS configuration", () => {
     } finally {
       await pool.end();
     }
+  });
+
+  it("uses an explicit Render private-network mode without initiating unverifiable TLS", async () => {
+    const pool = createPool({
+      DATABASE_URL: "postgresql://qa-test:qa-test@dpg-qa-internal:5432/qa-test",
+      DATABASE_CONNECTION_MODE: "render_private",
+    });
+    try {
+      assert.equal(pool.options.ssl, undefined);
+    } finally {
+      await pool.end();
+    }
+  });
+
+  it("fails closed for unknown database connection modes", () => {
+    assert.throws(
+      () => createPool({ DATABASE_URL: "postgresql://qa-test:qa-test@localhost:5432/qa-test", DATABASE_CONNECTION_MODE: "insecure" }),
+      /DATABASE_CONNECTION_MODE_REQUIRED/,
+    );
   });
 });
