@@ -3,6 +3,7 @@ import { describe, it } from "node:test";
 import { createApiServer } from "../src/api-server.mjs";
 import { recoveryTick } from "../src/recovery-worker.mjs";
 import { assertSafeQAMode, tokenMatches } from "../src/safe-mode.mjs";
+import { createPool } from "../src/db.mjs";
 
 const token = "qa-test-token-".padEnd(40, "x");
 const env = {
@@ -106,5 +107,19 @@ describe("QA safe deployment gates", () => {
       recoveryTick({ env: { ...env, SAFE_SCHEDULING_MODE: "false" }, pool: { async query() {} } }),
       /SAFE_QA_CONFIGURATION_REQUIRED/,
     );
+  });
+});
+
+
+describe("Render PostgreSQL TLS configuration", () => {
+  it("enables TLS and keeps certificate verification enabled", async () => {
+    const pool = createPool({
+      DATABASE_URL: "postgresql://qa-test:qa-test@localhost:5432/qa-test?sslmode=require",
+    });
+    try {
+      assert.deepEqual(pool.options.ssl, { rejectUnauthorized: true });
+    } finally {
+      await pool.end();
+    }
   });
 });
