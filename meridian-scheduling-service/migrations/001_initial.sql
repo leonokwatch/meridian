@@ -31,6 +31,8 @@ CREATE TABLE IF NOT EXISTS scheduling_operations (
 
 -- This is the unified ledger for service-created and imported Meridian events.
 -- The generated interval enforces the owner's after-only buffer: [start, end + 10 minutes).
+-- Convert through UTC before adding the interval so the stored expression is immutable
+-- and independent of the database session timezone.
 CREATE TABLE IF NOT EXISTS reservations (
   reservation_id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   appointment_id uuid NOT NULL,
@@ -42,7 +44,11 @@ CREATE TABLE IF NOT EXISTS reservations (
   start_at timestamptz NOT NULL,
   end_at timestamptz NOT NULL,
   guarded_interval tstzrange GENERATED ALWAYS AS (
-    tstzrange(start_at, end_at + interval '10 minutes', '[)')
+    tstzrange(
+      start_at,
+      (end_at AT TIME ZONE 'UTC' + interval '10 minutes') AT TIME ZONE 'UTC',
+      '[)'
+    )
   ) STORED,
   status text NOT NULL CHECK (status IN (
     'HELD', 'CALENDAR_WRITE_PENDING', 'RECONCILIATION_REQUIRED', 'CONFIRMED',
